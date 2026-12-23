@@ -1,0 +1,649 @@
+.snow-control {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 10;
+  background: rgba(20, 40, 80, .6);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 14px;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+.snow-control input {
+  width: 120px;
+  accent-color: #ffd93d;
+  cursor: pointer;
+}
+
+
+  /* ===== ОБЩИЕ СТИЛИ ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    /* КРИТЕРИЙ 2: новогодняя ночь-фон */
+    background: linear-gradient(180deg, #0b1e3d 0%, #16336b 45%, #2a4a7f 75%, #4a6ea0 100%);
+    position: relative;
+  }
+
+  /* ===== ЗВЁЗДЫ (часть фона) ===== */
+  .stars {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 60%;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 70% 20%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 40% 15%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 40%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 55%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 10% 60%, #ffe9a8 50%, transparent 51%);
+    background-repeat: no-repeat;
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .6; } to { opacity: 1; } }
+
+  /* ===== СУГРОБЫ ===== */
+  .snow-ground {
+    position: fixed; bottom: 0; left: 0;
+    width: 100%; height: 12vh;
+    background: #f4f8ff;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 1;
+  }
+
+  /* ===== КРИТЕРИЙ 3: ДЕКОР — ГИРЛЯНДА ===== */
+  .garland {
+    position: absolute; top: 0; left: 0;
+    width: 100%; display: flex;
+    justify-content: space-around;
+    z-index: 5;
+  }
+  .garland span {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    /* АВТОАНИМАЦИЯ №1: мигающие огоньки */
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  .garland span:nth-child(1) { background: #ff5f5f; }
+  .garland span:nth-child(2) { background: #ffd93d; animation-delay: .2s; }
+  .garland span:nth-child(3) { background: #6be585; animation-delay: .4s; }
+  .garland span:nth-child(4) { background: #5ec8ff; animation-delay: .6s; }
+  .garland span:nth-child(5) { background: #d18cff; animation-delay: .8s; }
+  .garland span:nth-child(6) { background: #ff9d5c; animation-delay: 1s; }
+  .garland span:nth-child(7) { background: #ff5f5f; animation-delay: .3s; }
+  .garland span:nth-child(8) { background: #6be585; animation-delay: .7s; }
+  @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 4px currentColor; } 50% { opacity: .35; box-shadow: none; } }
+
+  /* ===== КРИТЕРИЙ 1: НОВОГОДНЯЯ ОТКРЫТКА ===== */
+  .card {
+    position: relative;
+    z-index: 3;
+    max-width: 520px;
+    margin: 110px auto 60px;
+    padding: 45px 35px 40px;
+    text-align: center;
+    color: #fff;
+    background: rgba(20, 40, 80, .55);
+    backdrop-filter: blur(6px);
+    border: 3px solid #ffd93d;
+    border-radius: 24px;
+    box-shadow: 0 0 40px rgba(255, 217, 61, .35);
+    transition: transform .4s ease;  /* интерактив: открытка наклоняется при наведении */
+  }
+  .card:hover { transform: rotate(-1.5deg) scale(1.03); }
+
+  .card h1 {
+    font-size: 2.4em;
+    color: #ffd93d;
+    text-shadow: 0 0 18px rgba(255, 217, 61, .7);
+    margin-bottom: 15px;
+  }
+  .card p { font-size: 1.1em; line-height: 1.55; }
+
+  /* шарики-украшения на открытке */
+  .ornament {
+    position: absolute; top: -18px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    /* АВТОАНИМАЦИЯ №2: качающиеся шары */
+    animation: swing 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  .ornament.o1 { left: 15%; background: radial-gradient(circle at 35% 30%, #ff8a8a, #c62828); }
+  .ornament.o2 { right: 15%; background: radial-gradient(circle at 35% 30%, #ffe082, #ff9800); animation-delay: 1.5s; }
+  .ornament::before {
+    content: "";
+    position: absolute; top: -10px; left: 50%;
+    width: 2px; height: 10px;
+    background: #ffd93d;
+    transform: translateX(-50%);
+  }
+  @keyframes swing { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-8deg); } }
+
+  /* ===== КРИТЕРИЙ 4: ТАЙМЕР ===== */
+  .timer {
+    display: flex; justify-content: center; gap: 12px;
+    margin-top: 28px; flex-wrap: wrap;
+  }
+  .timer .unit {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 12px;
+    padding: 12px 10px;
+    min-width: 74px;
+  }
+  .timer .num { display: block; font-size: 1.9em; color: #ffd93d; font-weight: bold; }
+  .timer .label { font-size: .8em; opacity: .85; }
+
+  /* ===== ДЕКОР: ЁЛКА ===== */
+ /* ===== ДЕКОР: ЁЛКА ===== */
+.tree {
+  position: fixed;
+  bottom: 9vh;
+  left: 4%;
+  z-index: 4;
+  cursor: pointer;
+  transition: transform .3s;
+  text-align: center;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+}
+.tree:hover { transform: scale(1.05); }
+
+.tree .star {
+  font-size: 30px;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 15px #ffd93d;
+}
+
+.tree .layer {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+  margin: 0 auto -16px;   /* ярусы слегка налезают друг на друга */
+}
+
+/* верхушка — маленькая и тёмная */
+.tree .layer.l3 {
+  border-left-width: 28px;
+  border-right-width: 28px;
+  border-bottom: 50px solid #1b5e20;
+}
+
+/* средний ярус */
+.tree .layer.l2 {
+  border-left-width: 46px;
+  border-right-width: 46px;
+  border-bottom: 66px solid #2e7d32;
+}
+
+/* нижний ярус — самый широкий */
+.tree .layer.l1 {
+  border-left-width: 68px;
+  border-right-width: 68px;
+  border-bottom: 84px solid #388e3c;
+  margin-bottom: 0;
+}
+
+.tree .trunk {
+  width: 26px;
+  height: 30px;
+  margin: 0 auto;
+  background: #5d4037;
+  border-radius: 0 0 4px 4px;
+}
+
+.tree.shake { animation: shake .5s; }
+
+
+  /* ===== ДЕКОР: ПОДАРКИ (интерактив) ===== */
+  .gift {
+    position: fixed; bottom: 9vh;
+    z-index: 4;
+    width: 58px; height: 48px;
+    background: #e53935;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform .3s;
+  }
+  .gift::before {
+    content: "";
+    position: absolute; left: 50%; top: 0;
+    width: 10px; height: 100%;
+    background: #ffd93d;
+    transform: translateX(-50%);
+  }
+  .gift::after {
+    content: "";
+    position: absolute; top: -16px; left: 50%;
+    width: 30px; height: 16px;
+    border: 4px solid #ffd93d;
+    border-radius: 50% 50% 0 0;
+    border-bottom: none;
+    transform: translateX(-50%);
+  }
+  .gift:hover { transform: translateY(-8px) rotate(6deg); }
+  .gift.g1 { right: 6%; }
+  .gift.g2 { right: 15%; width: 46px; height: 40px; background: #5c6bc0; }
+
+  /* ===== ДЕКОР: СНЕГОВИК (интерактив) ===== */
+  .snowman {
+    position: fixed; bottom: 9vh; left: 22%;
+    z-index: 4;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    font-size: 42px;
+    transition: transform .3s;
+  }
+  .snowman:hover { transform: scale(1.1); }
+  .snowman.spin { animation: spin 1s; }
+  @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+  /* ===== АВТОАНИМАЦИЯ №3-счётная: ПАДАЮЩИЙ СНЕГ ===== */
+  .snowflake {
+    position: fixed;
+    top: -30px;
+    z-index: 2;
+    color: #fff;
+    pointer-events: none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* ===== ИНТЕРАКТИВ №4: ФЕЙЕРВЕРК ПО КЛИКУ ===== */
+  .spark {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 6;
+    animation: burst .8s ease-out forwards;
+  }
+  @keyframes burst {
+    to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+  }
+
+  /* ===== АДАПТИВНОСТЬ ===== */
+  @media (max-width: 600px) {
+    .card { margin: 90px 15px 40px; padding: 30px 18px; }
+    .card h1 { font-size: 1.7em; }
+    .tree { transform: scale(.7); transform-origin: bottom left; }
+    .tree:hover { transform: scale(.75); }
+    .gift.g2, .snowman { display: none; }
+  }
+
+
+  .wish-btn {
+  display: block;
+  margin: 25px auto 0;
+  padding: 13px 30px;
+  font-family: inherit;
+  font-size: 1.05em;
+  color: #16336b;
+  background: linear-gradient(135deg, #ffd93d, #ffb347);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 217, 61, .45);
+  transition: transform .2s, box-shadow .2s;
+}
+.wish-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 7px 20px rgba(255, 217, 61, .6);
+}
+.wish-btn:active { transform: scale(.96); }
+
+/* ===== ОКНО С ПОЖЕЛАНИЕМ ===== */
+.wish-popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 20;
+  max-width: 340px;
+  padding: 30px 25px;
+  text-align: center;
+  color: #fff;
+  background: rgba(20, 40, 80, .92);
+  border: 2px solid #ffd93d;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 217, 61, .5);
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); /* пружинистое появление */
+  pointer-events: none;
+}
+.wish-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+.wish-popup .emoji { font-size: 2.2em; margin-bottom: 10px; }
+.wish-popup .text  { font-size: 1.1em; line-height: 1.5; }
+.wish-popup .close {
+  margin-top: 18px;
+  padding: 8px 22px;
+  color: #fff;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.wish-popup .close:hover { background: rgba(255, 255, 255, .3); }
+
+
+/* ===== ПАНЕЛЬ УКРАШЕНИЙ ===== */
+.decor-panel {
+  position: fixed;
+  top: 60px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(20, 40, 80, .6);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(4px);
+}
+.decor-panel .panel-title {
+  color: #ffd93d;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.decor-panel button {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  white-space: nowrap;
+}
+.decor-panel button:hover { background: rgba(255, 255, 255, .25); transform: translateX(-3px); }
+.decor-panel button.active {
+  background: linear-gradient(135deg, #ffd93d, #ffb347);
+  color: #16336b;
+  border-color: #ffd93d;
+}
+
+/* ===== ВИДЫ ГИРЛЯНД ===== */
+/* обычная (стиль .garland уже есть) */
+.garland.rainbow span:nth-child(1) { background: #ff4d4d; animation-delay: 0s; }
+.garland.rainbow span:nth-child(2) { background: #ff9d3d; animation-delay: .1s; }
+.garland.rainbow span:nth-child(3) { background: #ffe14d; animation-delay: .2s; }
+.garland.rainbow span:nth-child(4) { background: #6be585; animation-delay: .3s; }
+.garland.rainbow span:nth-child(5) { background: #4dc3ff; animation-delay: .4s; }
+.garland.rainbow span:nth-child(6) { background: #9d5cff; animation-delay: .5s; }
+.garland.rainbow span:nth-child(7) { background: #ff4dd2; animation-delay: .6s; }
+.garland.rainbow span:nth-child(8) { background: #4dffd2; animation-delay: .7s; }
+
+.garland.gold span   { background: #ffd93d !important; box-shadow: 0 0 14px 5px rgba(255, 217, 61, .8); }
+.garland.ice span    { background: #a8dcff !important; box-shadow: 0 0 14px 5px rgba(168, 220, 255, .8); }
+.garland.hidden      { display: none; }
+
+/* ===== ИГРУШКИ НА ЁЛКЕ ===== */
+.bauble {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset -3px -3px 6px rgba(0, 0, 0, .3), 0 0 8px rgba(255, 255, 255, .4);
+  animation: swing 2.5s ease-in-out infinite;
+  transform-origin: top center;
+  z-index: 4;
+}
+.bauble::before {                       /* ниточка */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 1.5px;
+  height: 12px;
+  background: rgba(255, 255, 255, .7);
+}
+.bauble.pop { animation: pop .4s ease-out forwards; }
+@keyframes pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* звезда на макушку — становится ярче */
+.tree .star.super {
+  font-size: 38px;
+  text-shadow: 0 0 25px #ffd93d, 0 0 50px #ffd93d;
+  animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+/* на телефоне панель компактнее */
+@media (max-width: 600px) {
+  .decor-panel { top: auto; bottom: 70px; left: 12px; right: auto; }
+  .decor-panel button { padding: 6px 8px; font-size: 12px; }
+}
+/* ===== ОЛЕНИ ИЗ ГИРЛЯНДЫ ===== */
+.deer {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 1;                     /* за открыткой и декором */
+  pointer-events: none;
+  transition: transform 1.6s ease-in-out;  /* плавный прыжок в новую точку */
+}
+.deer.hidden { display: none; }
+
+.deer-inner {
+  animation: hop .8s ease-in-out infinite alternate;
+}
+@keyframes hop {
+  from { transform: translateY(0) rotate(-2deg); }
+  to   { transform: translateY(-14px) rotate(4deg); }
+}
+
+/* каждая точка — светящийся огонёк */
+.deer span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffe9a8;
+  box-shadow: 0 0 8px 3px rgba(255, 224, 130, .9), 0 0 16px 6px rgba(255, 200, 80, .4);
+  animation: deerGlow 1.4s ease-in-out infinite alternate;
+}
+@keyframes deerGlow {
+  from { opacity: .75; }
+  to   { opacity: 1; box-shadow: 0 0 10px 4px rgba(255, 224, 130, 1), 0 0 20px 8px rgba(255, 200, 80, .5); }
+}
+
+/* силуэт прыгающего оленя: каждая точка стоит на своём месте */
+.deer span:nth-child(1)  { left: 0px;   top: 0px;  }  /* кончик носа */
+.deer span:nth-child(2)  { left: 8px;   top: 4px;  }  /* голова */
+.deer span:nth-child(3)  { left: 13px;  top: -2px; }  /* рог */
+.deer span:nth-child(4)  { left: 18px;  top: -8px; }  /* рог */
+.deer span:nth-child(5)  { left: 9px;   top: -9px; }  /* рог */
+.deer span:nth-child(6)  { left: 15px;  top: -13px;}  /* рог */
+.deer span:nth-child(7)  { left: 14px;  top: 12px; }  /* шея */
+.deer span:nth-child(8)  { left: 20px;  top: 16px; }  /* передняя нога */
+.deer span:nth-child(9)  { left: 27px;  top: 18px; }
+.deer span:nth-child(10) { left: 34px;  top: 20px; }  /* спина */
+.deer span:nth-child(11) { left: 41px;  top: 20px; }
+.deer span:nth-child(12) { left: 46px;  top: 16px; }  /* круп */
+.deer span:nth-child(13) { left: 52px;  top: 12px; }  /* хвост */
+.deer span:nth-child(14) { left: 20px;  top: 26px; }  /* передние ноги */
+.deer span:nth-child(15) { left: 26px;  top: 32px; }
+.deer span:nth-child(16) { left: 44px;  top: 26px; }  /* задние ноги */
+.deer span:nth-child(17) { left: 50px;  top: 32px; }
+
+@media (max-width: 600px) {
+  .deer { transform-origin: top left; }
+}
+/* ===== ДЕКОР: ЁЛКА (SVG) ===== */
+/* ===== ДЕКОР: ЁЛКА ===== */
+.tree {
+  position: fixed;
+  bottom: 9vh;
+  left: 4%;
+  z-index: 4;
+  cursor: pointer;
+  transition: transform .3s;
+  text-align: center;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+}
+.tree:hover { transform: scale(1.05); }
+
+.tree .star {
+  font-size: 30px;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 15px #ffd93d;
+}
+
+.tree .layer {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-color: transparent;
+  margin: 0 auto -16px;   /* ярусы слегка налезают друг на друга */
+}
+
+/* верхушка — маленькая и тёмная */
+.tree .layer.l3 {
+  border-left-width: 28px;
+  border-right-width: 28px;
+  border-bottom: 50px solid #1b5e20;
+}
+
+/* средний ярус */
+.tree .layer.l2 {
+  border-left-width: 46px;
+  border-right-width: 46px;
+  border-bottom: 66px solid #2e7d32;
+}
+
+/* нижний ярус — самый широкий */
+.tree .layer.l1 {
+  border-left-width: 68px;
+  border-right-width: 68px;
+  border-bottom: 84px solid #388e3c;
+  margin-bottom: 0;
+}
+
+.tree .trunk {
+  width: 26px;
+  height: 30px;
+  margin: 0 auto;
+  background: #5d4037;
+  border-radius: 0 0 4px 4px;
+}
+
+.tree.shake { animation: shake .5s; }
+
+/* ===== ГИРЛЯНДА НА ОТКРЫТКЕ ===== */
+/* ===== ГИРЛЯНДА НА ОТКРЫТКЕ: верх + бока ===== */
+.card-garland {
+  position: absolute;
+  inset: -8px;              /* гирлянда лежит на самой рамке */
+  pointer-events: none;
+  z-index: 2;
+}
+.card-garland svg {
+  display: block;
+  position: absolute;
+  overflow: visible;
+}
+.gar-top   { top: 0;    left: 0;  width: 100%; height: 60px; }
+.gar-left  { top: 0;    left: 0;  width: 60px; height: 100%; }
+.gar-right { top: 0;    right: 0; width: 60px; height: 100%; }
+
+/* огоньки: заливка берётся из currentColor */
+.card-garland .bulb {
+  fill: currentColor;
+  animation: bulbGlow 1.4s ease-in-out infinite;
+}
+
+/* свечение через drop-shadow — box-shadow в SVG не работает */
+@keyframes bulbGlow {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 10px currentColor);
+  }
+  50% {
+    opacity: .4;
+    filter: none;
+  }
+}
+
+/* цвета и волна переливания — одинаковые для всех трёх гирлянд */
+.card-garland circle:nth-of-type(1)  { color: #ff5f5f; animation-delay: 0s;   }
+.card-garland circle:nth-of-type(2)  { color: #ffd93d; animation-delay: .15s; }
+.card-garland circle:nth-of-type(3)  { color: #6be585; animation-delay: .3s;  }
+.card-garland circle:nth-of-type(4)  { color: #5ec8ff; animation-delay: .45s; }
+.card-garland circle:nth-of-type(5)  { color: #d18cff; animation-delay: .6s;  }
+.card-garland circle:nth-of-type(6)  { color: #ff9d5c; animation-delay: .75s; }
+.card-garland circle:nth-of-type(7)  { color: #ff5f5f; animation-delay: .9s;  }
+.card-garland circle:nth-of-type(8)  { color: #ffd93d; animation-delay: 1.05s;}
+.card-garland circle:nth-of-type(9)  { color: #6be585; animation-delay: 1.2s; }
+.card-garland circle:nth-of-type(10) { color: #5ec8ff; animation-delay: .35s; }
+.card-garland circle:nth-of-type(11) { color: #d18cff; animation-delay: .65s; }
+.card-garland circle:nth-of-type(12) { color: #ff9d5c; animation-delay: .95s; }
+
+
+
+
+
+.garland {
+    position: absolute; top: 0; left: 0;
+    width: 100%; display: flex;
+    justify-content: space-around;
+    z-index: 5;
+  }
+  .garland span {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    /* АВТОАНИМАЦИЯ №1: мигающие огоньки */
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  .garland span:nth-child(1) { background: #ff5f5f; }
+  .garland span:nth-child(2) { background: #ffd93d; animation-delay: .2s; }
+  .garland span:nth-child(3) { background: #6be585; animation-delay: .4s; }
+  .garland span:nth-child(4) { background: #5ec8ff; animation-delay: .6s; }
+  .garland span:nth-child(5) { background: #d18cff; animation-delay: .8s; }
+  .garland span:nth-child(6) { background: #ff9d5c; animation-delay: 1s; }
+  .garland span:nth-child(7) { background: #ff5f5f; animation-delay: .3s; }
+  .garland span:nth-child(8) { background: #6be585; animation-delay: .7s; }
+  @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 4px currentColor; } 50% { opacity: .35; box-shadow: none; } }
+
+
+
+
+  /* ===== РЕЖИМЫ ГИРЛЯНДЫ НА ОТКРЫТКЕ ===== */
+.card-garland.hidden { display: none; }
+
+/* золотая: все огоньки одним цветом (свечение тоже, т.к. берётся из currentColor) */
+.card-garland.gold circle { color: #ffd93d !important; }
+
+/* ледяная */
+.card-garland.ice circle { color: #a8dcff !important; }
+
+/* радужная: та же многоцветная гирлянда, но огоньки перебегают быстрее */
+.card-garland.rainbow .bulb { animation-duration: .7s; }

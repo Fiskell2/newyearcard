@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>С Новым годом! 🎄</title>
+
+</head>
+<body>
+
+<div class="stars"></div>
+
+
+
+
+<!-- Критерий 1: открытка -->
+<div class="card">
+  <div class="ornament o1" title="Кликни!"></div>
+  <div class="ornament o2" title="Кликни!"></div>
+  <h1>С Новым годом!</h1>
+  <p>Пусть год принесёт вам счастье, тепло,
+     яркие моменты и исполнение всех желаний.
+     Пусть в доме всегда будет уют, а рядом — близкие люди! ✨</p>
+     <div class="card-garland">
+  <!-- верхняя гирлянда: провисающие дуги -->
+  <svg class="gar-top" viewBox="0 0 500 60" preserveAspectRatio="none">
+    <path d="M0 4 Q62 52 125 4 Q187 52 250 4 Q312 52 375 4 Q437 52 500 4"
+          fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <circle class="bulb" cx="31"  cy="21" r="5.5"/>
+    <circle class="bulb" cx="62"  cy="27" r="5.5"/>
+    <circle class="bulb" cx="94"  cy="21" r="5.5"/>
+    <circle class="bulb" cx="156" cy="21" r="5.5"/>
+    <circle class="bulb" cx="187" cy="27" r="5.5"/>
+    <circle class="bulb" cx="219" cy="21" r="5.5"/>
+    <circle class="bulb" cx="281" cy="21" r="5.5"/>
+    <circle class="bulb" cx="312" cy="27" r="5.5"/>
+    <circle class="bulb" cx="344" cy="21" r="5.5"/>
+    <circle class="bulb" cx="406" cy="21" r="5.5"/>
+    <circle class="bulb" cx="437" cy="27" r="5.5"/>
+    <circle class="bulb" cx="469" cy="21" r="5.5"/>
+  </svg>
+  <!-- левая сторона: провисает внутрь открытки -->
+  <svg class="gar-left" viewBox="0 0 60 500" preserveAspectRatio="none">
+    <path d="M6 0 Q54 62 6 125 Q54 187 6 250 Q54 312 6 375 Q54 437 6 500"
+          fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <circle class="bulb" cx="24" cy="31"  r="5.5"/>
+    <circle class="bulb" cx="30" cy="62"  r="5.5"/>
+    <circle class="bulb" cx="24" cy="94"  r="5.5"/>
+    <circle class="bulb" cx="24" cy="156" r="5.5"/>
+    <circle class="bulb" cx="30" cy="187" r="5.5"/>
+    <circle class="bulb" cx="24" cy="219" r="5.5"/>
+    <circle class="bulb" cx="24" cy="281" r="5.5"/>
+    <circle class="bulb" cx="30" cy="312" r="5.5"/>
+    <circle class="bulb" cx="24" cy="344" r="5.5"/>
+    <circle class="bulb" cx="24" cy="406" r="5.5"/>
+    <circle class="bulb" cx="30" cy="437" r="5.5"/>
+    <circle class="bulb" cx="24" cy="469" r="5.5"/>
+  </svg>
+  <!-- правая сторона: зеркально -->
+  <svg class="gar-right" viewBox="0 0 60 500" preserveAspectRatio="none">
+    <path d="M54 0 Q6 62 54 125 Q6 187 54 250 Q6 312 54 375 Q6 437 54 500"
+          fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <circle class="bulb" cx="36" cy="31"  r="5.5"/>
+    <circle class="bulb" cx="30" cy="62"  r="5.5"/>
+    <circle class="bulb" cx="36" cy="94"  r="5.5"/>
+    <circle class="bulb" cx="36" cy="156" r="5.5"/>
+    <circle class="bulb" cx="30" cy="187" r="5.5"/>
+    <circle class="bulb" cx="36" cy="219" r="5.5"/>
+    <circle class="bulb" cx="36" cy="281" r="5.5"/>
+    <circle class="bulb" cx="30" cy="312" r="5.5"/>
+    <circle class="bulb" cx="36" cy="344" r="5.5"/>
+    <circle class="bulb" cx="36" cy="406" r="5.5"/>
+    <circle class="bulb" cx="30" cy="437" r="5.5"/>
+    <circle class="bulb" cx="36" cy="469" r="5.5"/>
+  </svg>
+</div>
+
+
+  <div class="ornament o1" title="Кликни!"></div>
+  <div class="ornament o2" title="Кликни!"></div>
+  
+ 
+
+  <!-- Критерий 4: таймер до Нового года -->
+  <div class="timer" id="timer">
+    <div class="unit"><span class="num" id="days">--</span><span class="label">дней</span></div>
+    <div class="unit"><span class="num" id="hours">--</span><span class="label">часов</span></div>
+    <div class="unit"><span class="num" id="mins">--</span><span class="label">минут</span></div>
+    <div class="unit"><span class="num" id="secs">--</span><span class="label">секунд</span></div>
+    <button class="wish-btn" id="wishBtn">🎁 Получить пожелание</button>
+  </div>
+</div>
+
+<!-- Декор и интерактив: ёлка, снеговик, подарки -->
+<div class="tree" id="tree" title="Кликни по ёлке!">
+  <div class="star">⭐</div>
+  <div class="layer l3"></div>
+  <div class="layer l2"></div>
+  <div class="layer l1"></div>
+  <div class="trunk"></div>
+</div>
+
+<div class="snowman" id="snowman" title="Кликни по снеговику!">⛄</div>
+<div class="gift g1" id="gift1" title="Кликни по подарку!"></div>
+<div class="gift g2" id="gift2" title="Кликни по подарку!"></div>
+
+<div class="snow-ground"></div>
+
+<div class="wish-popup" id="wishPopup">
+  <div class="emoji" id="wishEmoji">✨</div>
+  <div class="text" id="wishText"></div>
+  <button class="close" id="wishClose">Закрыть</button>
+</div>
+
+<div class="snow-control">
+  <span>❄ Снег:</span>
+  <input type="range" id="snowIntensity" min="1" max="10" value="5">
+</div>
+
+<div class="decor-panel">
+  <div class="panel-title">🎄 Украшения</div>
+  <button id="btnGarland"  title="Включить / выключить">💡 Гирлянда вкл/выкл</button>
+  <button id="btnRainbow"  title="Радужная гирлянда">🌈 Радужная</button>
+  <button id="btnGold"     title="Золотая гирлянда">✨ Золотая</button>
+  <button id="btnIce"      title="Ледяная гирлянда">❄ Ледяная</button>
+  <button id="btnBauble"   title="Повесить шарик на ёлку">🔴 Шарик на ёлку</button>
+  <button id="btnStar"     title="Сделать звезду ярче">⭐ Волшебная звезда</button>
+  <button id="btnDeer" title="Олени из гирлянды">🦌 Олени</button>
+  <button id="btnReset"    title="Убрать все украшения">🧹 Сбросить</button>
+</div>
+
+
+<script>
+  /* ===== КРИТЕРИЙ 4: ТАЙМЕР В РЕАЛЬНОМ ВРЕМЕНИ ===== */
+  const newYear = new Date('January 1, 2027 00:00:00');
+
+  function updateTimer() {
+    const diff = newYear - new Date();
+    if (diff <= 0) {
+      document.getElementById('timer').innerHTML = '<div class="unit"><span class="num">🎉</span><span class="label">С Новым годом!</span></div>';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    document.getElementById('days').textContent  = d;
+    document.getElementById('hours').textContent = h;
+    document.getElementById('mins').textContent  = m;
+    document.getElementById('secs').textContent  = s;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000); // обновление каждую секунду
+
+  /* ===== АВТОАНИМАЦИЯ: ПАДАЮЩИЙ СНЕГ ===== */
+  let snowIntensity = 5;               // значение по умолчанию (1–10)
+
+function createSnowflake() {
+  const flake = document.createElement('div');
+  flake.className = 'snowflake';
+  flake.textContent = '❄';
+  flake.style.left = Math.random() * 100 + 'vw';
+  // чем выше интенсивность, тем крупнее снежинки
+  flake.style.fontSize = (8 + snowIntensity * 1.2 + Math.random() * 8) + 'px';
+  flake.style.opacity = .5 + Math.random() * .5;
+  // чем выше интенсивность, тем быстрее падают
+  const duration = 12 - snowIntensity * 0.6 + Math.random() * 4;
+  flake.style.animationDuration = duration + 's';
+  document.body.appendChild(flake);
+  setTimeout(() => flake.remove(), duration * 1000);
+}
+
+// функция, которая заново настраивает частоту появления снежинок
+let snowTimer = null;
+function restartSnow() {
+  clearInterval(snowTimer);
+  // интервал: при 1 — редкий снег (600 мс), при 10 — метель (60 мс)
+  const interval = 650 - snowIntensity * 60;
+  snowTimer = setInterval(createSnowflake, Math.max(interval, 60));
+}
+restartSnow();
+
+// ползунок меняет интенсивность на лету
+document.getElementById('snowIntensity').addEventListener('input', function() {
+  snowIntensity = Number(this.value);
+  restartSnow();
+});
+  /* ===== ИНТЕРАКТИВ: ФЕЙЕРВЕРК ПО КЛИКУ ===== */
+  const colors = ['#ffd93d', '#ff5f5f', '#6be585', '#5ec8ff', '#d18cff'];
+  function firework(x, y) {
+    for (let i = 0; i < 14; i++) {
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.left = x + 'px';
+      spark.style.top = y + 'px';
+      spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 70;
+      spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 900);
+    }
+  }
+  document.addEventListener('click', e => firework(e.clientX, e.clientY));
+
+  /* ===== ИНТЕРАКТИВ: ЁЛКА ВСТРЯХИВАЕТСЯ ===== */
+  document.getElementById('tree').addEventListener('click', function() {
+    this.classList.remove('shake');
+    void this.offsetWidth;          // перезапуск анимации
+    this.classList.add('shake');
+  });
+
+  /* ===== ИНТЕРАКТИВ: СНЕГОВИК КРУТИТСЯ ===== */
+  document.getElementById('snowman').addEventListener('click', function() {
+    this.classList.remove('spin');
+    void this.offsetWidth;
+    this.classList.add('spin');
+  });
+
+  /* ===== ИНТЕРАКТИВ: ПОДАРКИ ПРЫГАЮТ ===== */
+  function giftJump() {
+    this.classList.add('shake');
+    setTimeout(() => this.classList.remove('shake'), 500);
+  }
+  document.getElementById('gift1').addEventListener('click', giftJump);
+  document.getElementById('gift2').addEventListener('click', giftJump);
+
+/* ===== КНОПКА: СЛУЧАЙНОЕ ПОЖЕЛАНИЕ ===== */
+const wishes = [
+  { emoji: '🌟', text: 'Пусть в новом году каждый день приносит маленькие радости, а большие мечты сбываются одна за другой!' },
+  { emoji: '💪', text: 'Желаю здоровья, сил и уверенности — чтобы все планы, даже самые смелые, превратились в достижения!' },
+  { emoji: '💰', text: 'Пусть год будет щедрым: финансовое благополучие, удачные начинания и приятные сюрпризы!' },
+  { emoji: '❤️', text: 'Пусть рядом всегда будут люди, с которыми тепло, а в доме царят любовь и взаимопонимание!' },
+  { emoji: '✈️', text: 'Желаю новых путешествий, ярких открытий и впечатлений, которые останутся на всю жизнь!' },
+  { emoji: '🎓', text: 'Пусть учёба и работа даются легко, а знания открывают новые двери и возможности!' },
+  { emoji: '🍀', text: 'Желаю удачи во всех делах — пусть фортуна будет на вашей стороне весь год!' },
+  { emoji: '😄', text: 'Пусть в новом году будет больше поводов для смеха, улыбок и счастливых моментов!' },
+  { emoji: '🏠', text: 'Пусть ваш дом будет полон уюта, тепла и хороших новостей — а неприятности обходят стороной!' },
+  { emoji: '🎨', text: 'Желаю вдохновения и творческой энергии — чтобы каждая идея нашла своё воплощение!' }
+];
+
+const wishBtn    = document.getElementById('wishBtn');
+const wishPopup  = document.getElementById('wishPopup');
+const wishText   = document.getElementById('wishText');
+const wishEmoji  = document.getElementById('wishEmoji');
+const wishClose  = document.getElementById('wishClose');
+let lastWish = -1; // чтобы не показывать одно и то же пожелание дважды подряд
+
+wishBtn.addEventListener('click', function(e) {
+  // выбираем случайное пожелание, не совпадающее с предыдущим
+  let index;
+  do {
+    index = Math.floor(Math.random() * wishes.length);
+  } while (index === lastWish && wishes.length > 1);
+  lastWish = index;
+
+  wishEmoji.textContent = wishes[index].emoji;
+  wishText.textContent  = wishes[index].text;
+  wishPopup.classList.add('show');
+
+  firework(e.clientX, e.clientY); // и бонусом — фейерверк из существующей функции 🎆
+});
+
+wishClose.addEventListener('click', () => wishPopup.classList.remove('show'));
+
+// закрытие по клику мимо окна
+document.addEventListener('click', e => {
+  if (wishPopup.classList.contains('show') &&
+      !wishPopup.contains(e.target) &&
+      e.target !== wishBtn) {
+    wishPopup.classList.remove('show');
+  }
+});
+
+/* ===== ПАНЕЛЬ УКРАШЕНИЙ ===== */
+const garland = document.querySelector('.card-garland');
+const btnGarland = document.getElementById('btnGarland');
+const btnRainbow = document.getElementById('btnRainbow');
+const btnGold    = document.getElementById('btnGold');
+const btnIce     = document.getElementById('btnIce');
+const btnBauble  = document.getElementById('btnBauble');
+const btnStar    = document.getElementById('btnStar');
+const btnReset   = document.getElementById('btnReset');
+const tree       = document.getElementById('tree');
+
+// подсветка активной кнопки вида гирлянды
+function markActive(btn) {
+  [btnRainbow, btnGold, btnIce].forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+/* гирлянда вкл/выкл */
+btnGarland.addEventListener('click', () => {
+  garland.classList.toggle('hidden');
+  btnGarland.classList.toggle('active', !garland.classList.contains('hidden'));
+});
+btnGarland.classList.add('active'); // по умолчанию включена
+
+/* радужная */
+btnRainbow.addEventListener('click', () => {
+  garland.classList.remove('gold', 'ice');
+  garland.classList.add('rainbow');
+  garland.classList.remove('hidden');
+  markActive(btnRainbow);
+});
+
+/* золотая */
+btnGold.addEventListener('click', () => {
+  garland.classList.remove('rainbow', 'ice');
+  garland.classList.add('gold');
+  garland.classList.remove('hidden');
+  markActive(btnGold);
+});
+
+/* ледяная */
+btnIce.addEventListener('click', () => {
+  garland.classList.remove('rainbow', 'gold');
+  garland.classList.add('ice');
+  garland.classList.remove('hidden');
+  markActive(btnIce);
+});
+
+/* шарик на ёлку в случайном месте случайного цвета */
+const baubleColors = ['#e53935', '#ff9800', '#ffee58', '#66bb6a', '#42a5f5', '#ab47bc', '#ff7043'];
+btnBauble.addEventListener('click', () => {
+  const b = document.createElement('div');
+  b.className = 'bauble pop';
+  b.style.background = `radial-gradient(circle at 35% 30%, #fff 5%, ${baubleColors[Math.floor(Math.random() * baubleColors.length)]} 60%)`;
+  // случайная позиция: нижние ярусы ёлки шире, поэтому нижние шарики уходят дальше в стороны
+  const level = Math.random(); // 0 = макушка, 1 = низ
+ b.style.top = (20 + level * 58) + '%';
+b.style.left = `calc(50% + ${(Math.random() * 70 - 35) * (0.3 + level)}px)`;
+  b.title = 'Кликни — сниму шарик';
+  // по клику шарик снимается
+  b.addEventListener('click', function(e) {
+    e.stopPropagation();          // чтобы не сработал фейерверк зря — хотя можно и оставить 🙂
+    this.remove();
+  });
+  tree.appendChild(b);
+});
+
+/* волшебная звезда */
+btnStar.addEventListener('click', () => {
+  tree.querySelector('.star').classList.toggle('super');
+  btnStar.classList.toggle('active');
+});
+
+/* сброс всех украшений */
+btnReset.addEventListener('click', () => {
+  tree.querySelectorAll('.bauble').forEach(b => b.remove());
+  tree.querySelector('.star').classList.remove('super');
+  garland.classList.remove('rainbow', 'gold', 'ice', 'hidden');
+  markActive(null);
+  btnGarland.classList.add('active');
+});
+/* ===== ОЛЕНИ ИЗ ГИРЛЯНДЫ ===== */
+const btnDeer = document.getElementById('btnDeer');
+
+// создаём 3 оленей: они генерируются из одинакового набора точек
+function createDeer(size) {
+  const deer = document.createElement('div');
+  deer.className = 'deer';
+  const inner = document.createElement('div');
+  inner.className = 'deer-inner';
+  for (let i = 0; i < 17; i++) inner.appendChild(document.createElement('span'));
+  deer.appendChild(inner);
+  deer.style.transform = `scale(${size})`;
+  document.body.appendChild(deer);
+  return deer;
+}
+
+const deers = [
+  { el: createDeer(1),    delay: 0 },
+  { el: createDeer(0.75), delay: 1200 },
+  { el: createDeer(0.55), delay: 2400 }
+];
+
+// случайный прыжок оленя в новую точку
+function leap(deer) {
+  const x = Math.random() * (window.innerWidth  - 120);
+  const y = 40 + Math.random() * (window.innerHeight - 220); // не залезает в самый низ
+  // направление: если точка левее текущей — разворачиваем оленя
+  const curX = parseFloat(deer.dataset.x || 0);
+  const flip = x < curX ? -1 : 1;
+  deer.dataset.x = x;
+  deer.style.transform = `translate(${x}px, ${y}px) scaleX(${flip}) scale(${deer.dataset.scale})`;
+}
+
+// первичный масштаб храним, чтобы не терять при развороте
+deers.forEach(d => d.el.dataset.scale = d === deers[0] ? 1 : (d === deers[1] ? 0.75 : 0.55));
+
+deers.forEach(d => {
+  setTimeout(() => {
+    leap(d.el);
+    // интервал прыжков случайный: 1,5–3,5 секунды — хаотичный ритм
+    setInterval(() => leap(d.el), 1500 + Math.random() * 2000);
+  }, d.delay);
+});
+
+/* вкл/выкл оленей */
+btnDeer.addEventListener('click', () => {
+  const nowHidden = deers[0].el.classList.toggle('hidden');
+  deers.forEach(d => d.el.classList.toggle('hidden', nowHidden));
+  btnDeer.classList.toggle('active', !nowHidden);
+});
+btnDeer.classList.add('active');
+
+
+</script>
+
+</body>
+</html>
